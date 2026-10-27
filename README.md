@@ -1,4 +1,4 @@
-# Fraud Detection and Transaction Clustering Project
+# Transaction Clustering & Pseudo-Label Classification (Fraud-Analysis Prototype)
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python badge" />
@@ -13,6 +13,8 @@ This repository presents a machine learning project for financial transaction an
 The first stage uses unsupervised learning to cluster transactions and discover natural groupings in the data. The second stage converts those cluster assignments into labels for a supervised classification model.
 
 The project includes Jupyter notebooks for both clustering and classification, dataset artifacts, and saved model files.
+
+> **Important evaluation boundary:** the supervised stage trains against the `Target` created by the clustering workflow. That measures how well the classifier reproduces cluster-derived labels; it does **not** establish real-world fraud-detection accuracy unless those labels are independently validated against confirmed fraud outcomes. Treat this repository as an unsupervised transaction-segmentation / anomaly-analysis prototype until a ground-truth fraud label, leakage-safe split, baseline comparison, and precision/recall evaluation on confirmed outcomes are documented.
 
 ## Step-by-Step Process
 
@@ -65,6 +67,7 @@ The project includes Jupyter notebooks for both clustering and classification, d
 ## Goals
 
 - Discover transaction patterns using unsupervised clustering.
-- Convert cluster structure into training labels for supervised learning.
-- Build a classifier capable of identifying transaction groups and potential anomalies.
+- Measure how well a supervised classifier reproduces cluster-derived pseudo-labels.
+- Explore groups and potential anomalies for further, evidence-based review.
 - Save workflow artifacts to support reproducibility and portfolio presentation.
+- Do not present cluster-label accuracy as confirmed fraud-detection performance without independent ground-truth validation.

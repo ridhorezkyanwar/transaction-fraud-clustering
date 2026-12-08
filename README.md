@@ -57,6 +57,21 @@ The project includes Jupyter notebooks for both clustering and classification, d
 - `PCA_model_clustering.h5` - Saved PCA dimensionality reduction model.
 - `tuning_classification.h5` - Saved tuned classification model.
 
+> **Artifact format note:** the four `.h5` files were written with `joblib.dump`, so they are
+> Python pickles containing scikit-learn estimators, not HDF5/Keras models. Load them with
+> `joblib.load("model_clustering.h5")`; `keras.models.load_model` or `h5py` will fail.
+
+### Committed dataset schema
+
+Both CSV files contain 1,945 rows and the same 11 columns:
+`TransactionAmount`, `TransactionType`, `Location`, `Channel`, `CustomerAge`,
+`CustomerOccupation`, `TransactionDuration`, `LoginAttempts`, `AccountBalance`,
+`CustomerAgeGroup`, and `Target`. The `Target` column holds three cluster-derived labels
+(`0`, `1`, `2`), not a binary fraud label. The raw identifiers listed in Step 1
+(`TransactionID`, `AccountID`, `DeviceID`, `IP Address`, `MerchantID`,
+`PreviousTransactionDate`) were removed during preprocessing and are not present in these
+files.
+
 ## How to Use
 
 1. Open the clustering notebook in Jupyter or Google Colab.
